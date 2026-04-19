@@ -1,0 +1,8 @@
+{
+  "appId": "com.passport.demo",
+  "appName": "通行证",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

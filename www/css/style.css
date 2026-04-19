@@ -1,0 +1,869 @@
+/* =============================================================================
+ * Passport · www/css/style.css
+ * 与页面从上到下对应（见 www/index.html）。改样式时先搜区块标题如 [白顶栏]。
+ * 建议：全局色先改 :root 变量，再微调各块；文案在 index.html / app.js。
+ * 部分块内已为「每条属性」写中文说明（如 :root、头像 .photo、丝带 .ribbon）；其余见选择器前注释。
+ * =============================================================================
+ * [全局]        :root 变量 | * 盒模型 | html,body 字体与灰底 | body 安全区内边距 | .app 整页窄容器
+ * [白顶栏]      .app-top* — 月份标题、域名、右侧 ×（#btnClose）
+ * [蓝顶条]      .bar.bar--header — #wmBandHeader 单行横带 repeat-x / #wmFooter 斜向 .bar__watermark
+ * [主内容]      .main — 票卡外留白
+ * [票卡白壳]    .ticket — 白底圆角卡片
+ * [票头蓝条]    .ticket__head* — VÉ THÁNG、副标题
+ * [绿卡主体]    .ticket__body* — 绿渐变、#wmBandGreen 单行横带 repeat-x（竖向位置见 .wm-band--green 的 top）
+ * [左列头像区]  .ticket__col--photo — 头像 .photo*、工号丝带 .ribbon*、PASS、#passTime
+ * [右列字段]    .ticket__fields、.field-row* — 标签/值/虚线；.field-row--cost 费用两行；.field-row--reason 原因
+ * [须知红字]    .ticket__warn* — #wmBandWarn 底部单行横带 repeat-x + 红字
+ * [底蓝栏]      .bar__inner--footer — VN - IT APP 版权行
+ * [弹窗]        .modal* — 修改姓名工号
+ * [按钮]        .btn* — 取消 / 保存
+ * [灰底导航]    .browser-bar* — 后退、前进、刷新、分享、更多
+ * ============================================================================= */
+
+:root {
+  /* 鸿海顶栏、票头蓝条等：渐变「上端」色 */
+  --fox-blue: #1e88e5;
+  /* 蓝渐变「下端」偏深色 */
+  --fox-blue-dark: #1565c0;
+  /* 绿卡主色：偏亮的品牌绿 */
+  --ticket-green: #2e7d32;
+  /* 绿卡渐变里偏暗的深绿 */
+  --ticket-green-dark: #1b5e20;
+  /* 绿卡渐变中间过渡色 */
+  --ticket-green-mid: #276b2b;
+  /* 底部须知等警示红字 */
+  --warn-red: #c62828;
+  /* 白票卡外圈柔和投影（box-shadow 引用） */
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+}
+
+/* [全局] 统一盒模型，避免 padding 撑破宽度 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* [全局] 页面默认字体与整页灰背景；正文字色 */
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: #eceff1;
+  color: #212529;
+}
+
+/* [全局] 刘海屏/手势条安全区，避免内容贴边被系统遮挡 */
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+/* [全局] 整页最外层：居中、最大宽度约手机、纵向 flex 叠：顶栏→蓝条→主区→底栏→灰导航 */
+.app {
+  max-width: 440px;
+  margin: 0 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #eceff1;
+}
+
+/* ---------- [白顶栏] 最上白底条：#appTopTitle 月份、.app-top__url 域名、#btnClose ---------- */
+.app-top {
+  position: relative;
+  flex-shrink: 0;
+  background: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 10px 44px 10px 12px;
+}
+
+/* 白顶栏中间：标题 + URL 居中容器 */
+.app-top__center {
+  text-align: center;
+}
+
+/* 白顶栏：如「VÉ THÁNG 04」主标题字号/字重/颜色 */
+.app-top__title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: #212529;
+  line-height: 1.25;
+}
+
+/* 白顶栏：灰色小字域名 appvn5.foxconn.com */
+.app-top__url {
+  margin-top: 3px;
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: #6c757d;
+  line-height: 1.3;
+}
+
+/* 白顶栏：右上角关闭 × 按钮位置与大小 */
+.app-top__close {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 300;
+  color: #212529;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app-top__close:active {
+  opacity: 0.55;
+}
+
+.app-top__close:focus-visible {
+  outline: 2px solid var(--fox-blue);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- [蓝顶条] header.bar.bar--header：整段蓝渐变底、白字；含左侧 Logo 与右侧问候 ---------- */
+.bar {
+  /* 水印绝对定位相对本条 */
+  position: relative;
+  /* 顶栏/底栏蓝条共用：上浅下深 */
+  background: linear-gradient(180deg, var(--fox-blue) 0%, var(--fox-blue-dark) 100%);
+  color: #fff;
+  /* 裁切溢出的水印图案边缘 */
+  overflow: hidden;
+}
+
+/* 蓝顶条/底蓝栏：水印层（背景图由 JS 注入） */
+.bar__watermark {
+  position: absolute;
+  /* 比条本身大一圈，平铺不露缝 */
+  inset: -20%;
+  /* 水印很淡，不抢正文 */
+  opacity: 0.16;
+  pointer-events: none;
+  background-repeat: repeat;
+  /* 单块水印 tile 尺寸 */
+  background-size: 320px 200px;
+}
+
+/* 底蓝条 #wmFooter：斜向 SVG tile（与 JS 中 pattern 一致） */
+#wmFooter {
+  background-size: 320px 200px;
+}
+
+/* 三处姓名(工号)：每个区域仅「一行」横带，横带内 repeat-x 重复（不纵向铺满） */
+.wm-band {
+  pointer-events: none;
+  z-index: 0;
+  background-repeat: repeat-x;
+  background-position-y: center;
+}
+
+/* 顶蓝条：水平居中一条横带 */
+.wm-band--header {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 15%;
+  transform: translateY(-50%);
+  height: 36px;
+  opacity: 0.32;
+  background-size: 280px 36px;
+}
+
+/* 须知：底部一条横带；须知区底留白避免压到红字末行 */
+.wm-band--warn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  top: auto;
+  transform: none;
+  height: 30px;
+  opacity: 1;
+  background-size: 280px 30px;
+}
+
+/* 蓝条内容叠在水印之上 */
+.bar__inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* 蓝顶条内层：左 Logo + 右「你好」两行；改条高度主要调 padding */
+.bar__inner--header {
+  display: flex;
+  /* 垂直居中：Logo 与右侧两行文字中线对齐 */
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* 上 右 下 左：增大上下 padding 蓝条变高 */
+  padding: 10px 14px 10px;
+}
+
+/* 蓝顶条左侧：Logo 容器（内为 img + ®），改 ® 位置找 .bar__logo-reg */
+.bar__logo {
+  /* 让 .bar__logo-reg 的 absolute 相对本框定位 */
+  position: relative;
+  /* 窄屏时右侧文字区优先收缩，Logo 不被压扁 */
+  flex-shrink: 0;
+  /* 去掉行高缝隙，避免 img 下方莫名空白 */
+  line-height: 0;
+}
+
+/* 蓝顶条：FOXCONN 位图（www/img/foxconn-logo.png）；改大小调 height / max-width；勿加向下 drop-shadow 易出底横线 */
+.bar__logo-img {
+  /* 独占一行，便于算宽高 */
+  display: block;
+  /* 逻辑高度：clamp 最小/首选 vw/最大，控制 Logo 视觉大小 */
+  height: clamp(12px, 3.2vw, 16px);
+  /* 高度固定后宽度随 PNG 比例变化 */
+  width: auto;
+  /* 防止过宽挤掉右侧问候；vw 随屏宽变 */
+  max-width: min(34vw, 150px);
+  /* 整图缩放进框，不变形 */
+  object-fit: contain;
+}
+
+/* 蓝顶条：注册商标 ® 叠在 Logo 右上；改 right（负值越大越往右）、top、font-size */
+.bar__logo-reg {
+  /* 叠在字标图上方，不占据 flex 流布局 */
+  position: absolute;
+  /* 相对 .bar__logo 上缘微调垂直位置 */
+  top: -1px;
+  /* 负值：整体向右移出字标边界，减轻与字母 N 重叠 */
+  right: -5px;
+  /* ® 自身大小 */
+  font-size: clamp(6px, 1.6vw, 9px);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: 0;
+  /* 不挡鼠标事件到下层（若以后 Logo 可点） */
+  pointer-events: none;
+}
+
+/* 蓝顶条右侧：「你好，」+ 姓名(工号) 整块；改字号/行高在此 */
+.bar__hello {
+  /* 两行纵向排列 */
+  display: flex;
+  flex-direction: column;
+  /* 与票样一致：两行左缘对齐（在 flex 子项内左对齐） */
+  align-items: flex-start;
+  text-align: left;
+  /* 行距：调大两行更疏 */
+  line-height: 1.35;
+  font-size: 0.72rem;
+  /* 允许在 flex 里收缩，长名不换行时可省略号（若以后加 text-overflow） */
+  min-width: 0;
+  transform: translate(5px, 5px);
+}
+
+/* 蓝顶条：第一行「你好，」透明度等 */
+.bar__greet {
+  /* 独占一行，与下行块级分隔 */
+  display: block;
+  /* 略淡，层次弱于第二行姓名 */
+  opacity: 0.95;
+}
+
+/* 蓝顶条：第二行姓名(工号) #headerNameLine 字重 */
+.bar__name {
+  /* 比问候行略粗，突出姓名工号 */
+  font-weight: 600;
+}
+
+/* ---------- [底蓝栏] footer.bar--footer 内：「VN - IT APP © 2026」行高与内边距 ---------- */
+.bar__inner--footer {
+  text-align: center;
+  padding: 12px 12px 14px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+/* ---------- [主内容] main.main：票卡与屏幕边缘之间的灰边留白 ---------- */
+.main {
+  flex: 1;
+  padding: 14px 12px 18px;
+}
+
+/* ---------- [票卡白壳] article.ticket：整张白卡片圆角、边框、投影 ---------- */
+.ticket {
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border: 0px solid #e0e0e0;
+  background: linear-gradient(
+    to bottom,
+    #5da0d0 0%,
+    #4a8fc2 50%,
+    #3f7fb0 100%
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.6),
+    inset 0 -1px 0 rgba(0,0,0,0.3);
+}
+
+/* ---------- [票头蓝条] 票卡顶部蓝区：#cardMonthTitle、副标题 ---------- */
+.ticket__head {
+  background: linear-gradient(180deg, var(--fox-blue) 0%, #1976d2 100%);
+  color: #fff;
+  text-align: center;
+  padding: 5px 10px 5px;
+}
+
+/* 票头：月份标题 VÉ THÁNG */
+.ticket__head-title {
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  /* 略收紧行盒，减少与副标题之间的空隙 */
+  line-height: 1.15;
+}
+
+/* 票头：副标题「上下班交通車票」等 */
+.ticket__head-sub {
+  /* 两行间距：主要由此控制，调小则更贴标题 */
+  margin-top: 5px;
+  font-size: 0.72rem;
+  line-height: 1.3;
+  opacity: 0.95;
+}
+
+/* ---------- [绿卡主体] .ticket__body：绿色渐变主区；padding 与内容决定高矮（勿设过大 min-height 以免底空绿） ---------- */
+.ticket__body {
+  /* 让绝对定位的水印层相对本区域 */
+  position: relative;
+  /* 左列头像区 + 右列字段横向排列 */
+  display: flex;
+  /* 右侧变高时左侧顶对齐，不把左列纵向拉长 */
+  align-items: flex-start;
+  /* 左列与右列之间的水平缝；调小则右侧字段区更靠左、可写宽度更大 */
+  gap: 8px;
+  /* 绿区内边距；高度随左右列内容决定，不再用过大 min-height 撑出底部大块空绿 */
+  padding: 16px 12px 16px;
+  /* 绿色斜向渐变方向与三色停点 */
+  background: linear-gradient(165deg, var(--ticket-green-mid) 0%, var(--ticket-green) 42%, var(--ticket-green-dark) 100%);
+  color: #fff;
+  /* 裁切超出绿区的装饰（含水印外扩） */
+  overflow: hidden;
+}
+
+/* 绿卡：横向水印条；竖向位置见 top + translateY(-50%)（047 约对齐费用代码～期限带） */
+.wm-band--green {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 36%;
+  transform: translateY(-50%);
+  height: 32px;
+  opacity: 0.5;
+  background-size: 300px 32px;
+}
+
+/* ---------- [左列] 头像 + 丝带 + PASS + 时间 纵向一列；width 改左栏宽窄 ---------- */
+.ticket__col--photo {
+  /* 叠在装饰带之上，保证头像丝带可点 */
+  position: relative;
+  z-index: 1;
+  /* 不随右侧变高被拉伸；宽度固定左栏占位 */
+  flex: 0 0 auto;
+  width: 120px;
+  /* 子元素竖排：头像 → 丝带 → PASS → 时间 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 左列：可点头像按钮 #btnPhoto / #avatarImg；圆角、绿底、阴影 */
+.photo {
+  /* 子元素 img 填充满本框即可，无需额外绝对定位时仍保留，便于扩展 */
+  position: relative;
+  /* 053：较左栏 138px 略窄，左右留绿边；底边直角与丝带顶贴齐 */
+  width: 100px;
+  height: 120px;
+  /* 去掉按钮默认内边距，避免照片周围留白 */
+  padding: 0;
+  border: none;
+  /* 049：仅上圆角 */
+  border-radius: 5px 5px 5px 5px;
+  /* 图片超出圆角的部分裁掉 */
+  overflow: hidden;
+  /* 鼠标/手指悬停显示可点击 */
+  cursor: pointer;
+  /* 照片未加载或透明区时露出的深绿底 */
+  background: #0d3d12;
+  /* 轻微浮起，略弱于原阴影以贴近票样 */
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.22);
+}
+
+/* 键盘 Tab 聚焦到头像时的黄色描边（无障碍） */
+.photo:focus-visible {
+  outline: 2px solid #ffeb3b;
+  outline-offset: 2px;
+}
+
+/* 头像内图片铺满圆角区域 */
+.photo__img {
+  /* 去掉 img 底部默认缝隙 */
+  display: block;
+  /* 铺满 .photo 内尺寸 */
+  width: 100%;
+  height: 100%;
+  /* 比例不拉伸：裁切多余部分以填满方框 */
+  object-fit: cover;
+}
+
+/* ---------- [工号丝带] #btnOpenProfileRibbon：左右端贴图（图一/图二）+ 中段钢蓝、圆点、工号 ---------- */
+.ribbon {
+  /* 与头像底贴齐（头像已拉长且下沿无圆角） */
+  margin-top: 0;
+  /* 左端条 | 中段蓝底内容 | 右端条，三列同高拉伸 */
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  /* 占满左栏宽度 */
+  width: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  /* 中段蓝在 .ribbon__inner；端条 PNG 自带蓝绿分界，与绿卡底衔接 */
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  font-family: inherit;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: none;
+}
+
+/* 左右竖条资源：ribbon-end-left.png（绿尖朝右）、ribbon-end-right.png（绿尖朝左） */
+.ribbon__cap {
+  flex: 0 0 14px;
+  width: 14px;
+  background-repeat: no-repeat;
+  /* 条图按丝带高度等比缩放宽度 */
+  background-size: auto 100%;
+}
+
+.ribbon__cap--left {
+  background-image: url(../img/ribbon-end-left.png);
+  background-position: right center;
+}
+
+.ribbon__cap--right {
+  background-image: url(../img/ribbon-end-right.png);
+  background-position: left center;
+}
+
+/* 中段：钢蓝 + 圆点与工号水平居中 */
+.ribbon__inner {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 6px;
+  background: #4488b8;
+}
+
+/* 按下时略压暗，提供触觉反馈 */
+.ribbon:active {
+  filter: brightness(0.96);
+}
+
+/* 键盘聚焦丝带按钮时的轮廓（无障碍） */
+.ribbon:focus-visible {
+  outline: 2px solid #ffeb3b;
+  outline-offset: 2px;
+}
+
+/* 丝带左侧小圆点 */
+.ribbon__dot {
+  /* 圆点直径 */
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  /* 浅黄绿色实心圆 */
+  background: #b6d97c;
+  /* 内缘一圈高光，让点略立体 */
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  /* 不被 flex 压缩成椭圆 */
+  flex-shrink: 0;
+}
+
+/* 丝带工号 #ribbonId：白字衬线，贴近票样丝带工号样式 */
+.ribbon__id {
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1;
+  font-family: Georgia, "Times New Roman", Times, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- [PASS] #passText 外圈居中容器 ---------- */
+.pass-wrap {
+  /* 与丝带的垂直间距 */
+  margin-top: 8px;
+  /* 不参与 flex 子项最小高度计算，避免撑开异常 */
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* PASS 大字与黑白闪烁（周期与 animation 时长一致） */
+.pass {
+  font-size: 1.00rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  animation: pass-blink 0.8s linear infinite;
+}
+
+@keyframes pass-blink {
+  0%,
+  49.5% {
+    color: #111111;
+  }
+  50%,
+  100% {
+    color: #ffffff;
+  }
+}
+
+/* 左列：实时时间 #passTime 字号与颜色 */
+.clock {
+  /* 独占一行，便于 text-align 居中 */
+  display: block;
+  margin-top: 6px;
+  font-size: 0.56rem;
+  line-height: 1.35;
+  /* 数字等宽，时间跳动时宽度不乱抖 */
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  text-align: center;
+}
+
+/* ---------- [右列字段] #passFields：整块字号；各行由 .field-row* 控制 ---------- */
+.ticket__fields {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+  align-self: stretch;
+  text-align: left;
+  /* 略收紧字号与行高，贴近票样紧凑感（图二） */
+  font-size: 0.82rem;
+  line-height: 1.38;
+  color: #fff;
+  padding-bottom: 2px;
+}
+
+/* 右列：普通一行字段（标签 + 冒号 + 值）；改行距 margin、值下划线 .field-row__value */
+.field-row {
+  display: block;
+  width: 100%;
+  /* 行间垂直间距（原 14px → 9px） */
+  margin: 0 0 9px;
+  padding: 0;
+  word-wrap: break-word;
+}
+
+.field-row:last-child {
+  margin-bottom: 0;
+}
+
+/* 右列：标签、全角冒号、值三者同行排列 */
+.field-row__label,
+.field-row__colon,
+.field-row__value {
+  display: inline;
+  word-break: break-word;
+}
+
+.field-row__label {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+.field-row__colon {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.96);
+}
+
+/* 右列：字段值下虚线颜色/粗细在此 */
+.field-row__value {
+  font-weight: 600;
+  color: #fff;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.52);
+  /* 虚线与下一行更近 */
+  padding-bottom: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 右列：費用代碼专用两行版式（.field-row--cost）— 标签行 / 代码行 */
+.field-row--cost .field-row__stack-label {
+  display: block;
+  width: 100%;
+  margin: 0 0 3px;
+  padding: 0;
+  font-weight: 600;
+  font-size: 0.82rem;
+  line-height: 1.28;
+  color: #fff;
+  text-align: left;
+}
+
+.field-row--cost .field-row__stack-colon {
+  font-weight: 600;
+}
+
+.field-row--cost .field-row__stack-value {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 2px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  line-height: 1.28;
+  color: #fff;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.7);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 右列：原因 — 票样：首行「Lý do/原因：」与「KTX…-」同一行；次行「Grand phoenix」与首行左缘对齐；仅两段值有虚线；KTX 行大写加粗 */
+.field-row--reason {
+  margin: 0 0 9px;
+}
+
+.field-row--reason:last-child {
+  margin-bottom: 0;
+}
+
+.field-row__reason-inner {
+  margin: 0;
+  padding: 0;
+}
+
+.field-row__reason-row {
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  color: #fff;
+}
+
+.field-row__reason-row--second {
+  margin-top: 0.08em;
+}
+
+.field-row__reason-lbl,
+.field-row__reason-colon {
+  font-weight: 600;
+  color: #fff;
+}
+
+.field-row__reason-val {
+  font-weight: 800;
+  border-bottom: 1px dotted rgba(255, 255, 255, 0.72);
+  padding-bottom: 1px;
+}
+
+.field-row__reason-val--accent {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- [须知红字] .ticket__warn：白底红字区域 padding ---------- */
+/* 底 padding = 顶(14) + 红字与水印带间距(14) + .wm-band--warn 高(30) + 其 bottom(12)，与顶留白对称 */
+.ticket__warn {
+  position: relative;
+  padding: 14px 6px 14px;
+  background: #fff;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* 须知：红字正文叠在水印上 */
+.ticket__warn-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: #ff0000;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- [弹窗] #profileModal：改姓名工号；全屏遮罩 + 居中白面板 ---------- */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+
+/* 弹窗打开时由 JS 加类 .modal--open */
+.modal--open {
+  display: flex;
+}
+
+/* 弹窗半透明遮罩 #profileModalBackdrop */
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.45);
+  cursor: default;
+}
+
+/* 弹窗白卡片宽度圆角 .modal__panel */
+.modal__panel {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal__title {
+  margin: 0 0 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.modal__field {
+  margin-bottom: 12px;
+}
+
+.modal__label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 4px;
+}
+
+.modal__input {
+  width: 100%;
+  padding: 10px 11px;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.modal__input:focus {
+  outline: 2px solid rgba(30, 136, 229, 0.45);
+  outline-offset: 1px;
+  border-color: var(--fox-blue);
+}
+
+.modal__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* ---------- [按钮] 弹窗内 .btn--ghost / .btn--primary ---------- */
+.btn {
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn--ghost {
+  background: #e9ecef;
+  color: #343a40;
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--fox-blue) 0%, var(--fox-blue-dark) 100%);
+  color: #fff;
+}
+
+.btn:active {
+  opacity: 0.9;
+}
+
+/* ---------- [灰底导航] nav.browser-bar：最底一行图标；安全区在 padding-bottom ---------- */
+.browser-bar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 4px;
+  width: 100%;
+  padding: 6px 10px calc(8px + env(safe-area-inset-bottom, 0px));
+  background: #f8f8f8;
+  border-top: 1px solid #e6e6e6;
+}
+
+/* 灰导航：单个图标按钮；浅灰后退/前进见 .browser-bar__btn--muted */
+.browser-bar__btn {
+  flex: 1;
+  max-width: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 6px 4px;
+  border: none;
+  background: transparent;
+  color: #3a3a3a;
+  cursor: pointer;
+  border-radius: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.browser-bar__btn:active {
+  opacity: 0.55;
+}
+
+.browser-bar__btn:focus-visible {
+  outline: 2px solid var(--fox-blue);
+  outline-offset: 2px;
+}
+
+/* 与常见 WebView 一致：后退 / 前进为浅灰（仍可点击，无历史时无效果） */
+.browser-bar__btn--muted {
+  color: #c8c8c8;
+}
+
+.browser-bar__icon {
+  display: block;
+  flex-shrink: 0;
+}

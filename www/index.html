@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1E88E5" />
+    <meta name="description" content="通勤通行证：可换头像、实时时间、PASS 闪烁" />
+    <title>通行证</title>
+    <link rel="manifest" href="manifest.json" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app-top">
+        <button type="button" class="app-top__close" id="btnClose" aria-label="关闭">×</button>
+        <div class="app-top__center">
+          <div class="app-top__title" id="appTopTitle">VÉ THÁNG 04</div>
+          <div class="app-top__url">appvn5.foxconn.com</div>
+        </div>
+      </header>
+
+      <header class="bar bar--header">
+        <div class="wm-band wm-band--header" id="wmBandHeader" aria-hidden="true"></div>
+        <div class="bar__inner bar__inner--header">
+          <div class="bar__logo">
+            <img class="bar__logo-img" src="img/foxconn-logo.png" alt="FOXCONN" width="120" height="28" decoding="async" />
+            <span class="bar__logo-reg" aria-hidden="true">&reg;</span>
+          </div>
+          <div class="bar__hello">
+            <span class="bar__greet">你好,</span>
+            <span class="bar__name" id="headerNameLine">黃錦榮(F1338341)</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <article class="ticket">
+          <div class="ticket__head">
+            <div class="ticket__head-title" id="cardMonthTitle">VÉ THÁNG 04</div>
+            <div class="ticket__head-sub">XE ĐI LÀM TAN CA 上下班交通車票</div>
+          </div>
+
+          <div class="ticket__body">
+            <div class="wm-band wm-band--green" id="wmBandGreen" aria-hidden="true"></div>
+            <div class="ticket__col ticket__col--photo">
+              <button type="button" class="photo" id="btnPhoto" aria-label="点击更换头像">
+                <img class="photo__img" id="avatarImg" alt="头像" width="115" height="126" />
+              </button>
+              <input type="file" id="avatarInput" accept="image/*" hidden />
+
+              <button type="button" class="ribbon" id="btnOpenProfileRibbon" aria-haspopup="dialog" aria-label="修改姓名与工号">
+                <span class="ribbon__cap ribbon__cap--left" aria-hidden="true"></span>
+                <span class="ribbon__inner">
+                  <span class="ribbon__dot" aria-hidden="true"></span>
+                  <span class="ribbon__id" id="ribbonId">F1338341</span>
+                </span>
+                <span class="ribbon__cap ribbon__cap--right" aria-hidden="true"></span>
+              </button>
+
+              <div class="pass-wrap">
+                <span class="pass" id="passText">PASS</span>
+              </div>
+              <time class="clock" id="passTime" datetime="">2026-04-18 18:10:33</time>
+            </div>
+
+            <div class="ticket__fields" id="passFields" role="list" data-pass-fields-static="1">
+              <div class="field-row" role="listitem">
+                <span class="field-row__label">Họ tên/姓名</span><span class="field-row__colon" aria-hidden="true">：</span><span class="field-row__value" id="passFieldNameValue">黃錦榮</span>
+              </div>
+              <div class="field-row" role="listitem">
+                <span class="field-row__label">Phòng ban/部門</span><span class="field-row__colon" aria-hidden="true">：</span><span class="field-row__value">CNSBG</span>
+              </div>
+              <div class="field-row" role="listitem">
+                <span class="field-row__label">Đơn vị/單位</span><span class="field-row__colon" aria-hidden="true">：</span><span class="field-row__value">資訊管理處</span>
+              </div>
+              <div class="field-row field-row--cost" role="listitem">
+                <div class="field-row__stack-label">Mã chi phí/費用代碼<span class="field-row__stack-colon" aria-hidden="true">：</span></div>
+                <div class="field-row__stack-value">B1W00713000</div>
+              </div>
+              <div class="field-row" role="listitem">
+                <span class="field-row__label">Thời hạn/長期</span><span class="field-row__colon" aria-hidden="true">：</span><span class="field-row__value">2025/06/16 - 2027/06/13</span>
+              </div>
+              <div class="field-row field-row--reason" role="listitem">
+                <div class="field-row__reason-inner">
+                  <p class="field-row__reason-row field-row__reason-row--first">
+                    <span class="field-row__reason-lbl">Lý do/原因</span><span class="field-row__reason-colon" aria-hidden="true">：</span><span class="field-row__reason-val field-row__reason-val--accent">KTX BÊN NGOÀI -</span>
+                  </p>
+                  <p class="field-row__reason-row field-row__reason-row--second">
+                    <span class="field-row__reason-val">Grand phoenix</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="ticket__warn">
+            <div class="wm-band wm-band--warn" id="wmBandWarn" aria-hidden="true"></div>
+            <p class="ticket__warn-text">
+              為避免用假車票上傳，合格車票必須上傳個人肖像照片，司機檢查<br />
+              沒有肖像照片不給上車請配合執行，謝謝!<br />
+              Để tránh việc dùng vé giả lên xe .Vé xe điện tử yêu cầu bắt<br />
+              buộc phải up ảnh chân dung, nếu không up đúng ảnh chân<br />
+              dung lái xe không cho lên xe
+            </p>
+          </div>
+        </article>
+      </main>
+
+      <footer class="bar bar--footer">
+        <div class="bar__watermark" id="wmFooter" aria-hidden="true"></div>
+        <div class="bar__inner bar__inner--footer">
+          <span>VN - IT APP © 2026</span>
+        </div>
+      </footer>
+
+      <nav class="browser-bar" aria-label="浏览工具栏">
+        <button type="button" class="browser-bar__btn browser-bar__btn--muted" id="btnBrowserBack" aria-label="后退">
+          <svg class="browser-bar__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
+        <button type="button" class="browser-bar__btn browser-bar__btn--muted" id="btnBrowserForward" aria-label="前进">
+          <svg class="browser-bar__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+        <button type="button" class="browser-bar__btn" id="btnBrowserRefresh" aria-label="刷新">
+          <svg class="browser-bar__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16m0 0h-5m5 0v-5"
+            />
+          </svg>
+        </button>
+        <button type="button" class="browser-bar__btn" id="btnBrowserShare" aria-label="分享">
+          <svg class="browser-bar__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"
+            />
+          </svg>
+        </button>
+        <button type="button" class="browser-bar__btn" id="btnBrowserMore" aria-label="更多">
+          <svg class="browser-bar__icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <circle cx="5" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+            <circle cx="19" cy="12" r="1.5" fill="currentColor" />
+          </svg>
+        </button>
+      </nav>
+    </div>
+
+    <div class="modal" id="profileModal" aria-hidden="true">
+      <button type="button" class="modal__backdrop" id="profileModalBackdrop" tabindex="-1" aria-label="关闭"></button>
+      <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+        <h2 class="modal__title" id="profileModalTitle">修改姓名与工号</h2>
+        <div class="modal__field">
+          <label class="modal__label" for="inputEmployeeName">姓名</label>
+          <input class="modal__input" id="inputEmployeeName" type="text" autocomplete="name" maxlength="40" />
+        </div>
+        <div class="modal__field">
+          <label class="modal__label" for="inputEmployeeId">工号</label>
+          <input class="modal__input" id="inputEmployeeId" type="text" autocomplete="username" maxlength="24" />
+        </div>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--ghost" id="btnProfileCancel">取消</button>
+          <button type="button" class="btn btn--primary" id="btnProfileSave">保存</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "通行证",
+  "short_name": "通行证",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#1E88E5",
+  "theme_color": "#1E88E5",
+  "lang": "zh-Hans"
+}
